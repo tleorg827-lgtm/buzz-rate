@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Политика конфиденциальности — Buzz Rate</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0a0f; --card: #14141f;
+      --fg: #eaeaf0; --muted: #6e6e8a; --accent: #00e676;
+      --border: rgba(255, 255, 255, 0.06);
+      --glass-bg: rgba(255, 255, 255, 0.03); --glass-border: rgba(255, 255, 255, 0.08);
+    }
+    body.light-theme {
+      --bg: #fdf3e7; --card: #f6ead9;
+      --fg: #4a2f22; --muted: #8a6b52; --accent: #e8823c;
+      --border: rgba(139, 90, 43, 0.14);
+      --glass-bg: rgba(246, 234, 217, 0.72); --glass-border: rgba(139, 90, 43, 0.16);
+    }
+    body.matrix-mode {
+      --bg: #000000 !important; --card: #0a0a0a !important;
+      --fg: #00ff41 !important; --muted: #008811 !important; --accent: #00ff41 !important;
+      --border: rgba(0, 255, 65, 0.15) !important;
+      --glass-bg: rgba(0, 20, 0, 0.8) !important; --glass-border: rgba(0, 255, 65, 0.2) !important;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: 'Source Sans 3', sans-serif;
+      line-height: 1.7;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    body.matrix-mode { font-family: 'Source Code Pro', 'Courier New', monospace; }
+    /* Сканлайны поверх всего в режиме матрицы — эффект старого CRT-монитора */
+    body.matrix-mode::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,255,65,0.035) 0px, rgba(0,255,65,0.035) 1px, transparent 1px, transparent 3px);
+      mix-blend-mode: overlay;
+    }
+    @keyframes matrixPulse {
+      0%, 100% { text-shadow: 0 0 8px currentColor; }
+      50% { text-shadow: 0 0 20px currentColor, 0 0 38px currentColor; }
+    }
+    body.matrix-mode h1 { animation: matrixPulse 2.4s ease-in-out infinite; }
+    body.matrix-mode h2 { text-shadow: 0 0 10px currentColor; letter-spacing: 1px; }
+    body.matrix-mode a { text-shadow: 0 0 8px currentColor; }
+
+    .privacy-wrap { max-width: 760px; margin: 0 auto; padding: 60px 24px 100px; position: relative; z-index: 2; }
+    .privacy-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); text-decoration: none;
+      font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 40px; transition: text-shadow 0.3s ease, color 0.3s ease;
+    }
+    .privacy-back:hover { text-shadow: 0 0 10px var(--accent); }
+    h1 {
+      font-family: 'Oswald', sans-serif; font-size: clamp(28px, 5vw, 42px); margin-bottom: 8px;
+      cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    body.matrix-mode h1 { font-family: 'Source Code Pro', monospace; }
+    .privacy-updated { color: var(--muted); font-size: 14px; margin-bottom: 40px; }
+    #matrixStatusLine {
+      display: none;
+      font-family: 'Source Code Pro', 'Courier New', monospace;
+      font-size: 12px; letter-spacing: 2px; color: var(--accent);
+      margin: -30px 0 30px; opacity: 0.85;
+    }
+    body.matrix-mode #matrixStatusLine { display: block; }
+    h2 {
+      font-family: 'Oswald', sans-serif; font-size: 22px; color: var(--accent);
+      margin-top: 48px; margin-bottom: 14px; transition: color 0.3s ease;
+    }
+    body.matrix-mode h2 { font-family: 'Source Code Pro', monospace; }
+    p, li { color: var(--fg); opacity: 0.85; font-size: 15px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--accent); }
+    .privacy-note {
+      margin-top: 50px; padding: 18px 20px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 14px; font-size: 14px; color: var(--muted);
+    }
+    #privacyEasterEgg {
+      display: none; margin-top: 20px; padding: 16px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 14px; font-size: 13px; color: var(--accent); font-style: italic;
+    }
+    #betweenLinesSecret {
+      display: none; opacity: 0; margin-top: 26px; text-align: center;
+      font-size: 20px; letter-spacing: 6px; color: var(--muted);
+      cursor: pointer; user-select: none; -webkit-user-select: none;
+      transition: opacity 1.2s ease, color 0.3s ease;
+    }
+    #betweenLinesSecret:hover { color: var(--accent); }
+    #privacyThemeToggle {
+      position: fixed; top: 20px; right: 20px; z-index: 10001;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--glass-bg); backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border); color: var(--fg);
+      font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    #privacyThemeToggle:hover { transform: scale(1.1) rotate(20deg); background: var(--accent); color: #000; }
+    #matrixRainCanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.18; display: none; }
+    body.matrix-mode #matrixRainCanvas { display: block; }
+    .mini-toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card); border: 1px solid var(--glass-border);
+      color: var(--fg); padding: 12px 22px; border-radius: 12px;
+      font-size: 14px; font-family: 'Source Sans 3', sans-serif;
+      opacity: 0; pointer-events: none; z-index: 100000;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 32px);
+    }
+    .mini-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .mini-toast i { color: var(--accent); flex-shrink: 0; }
+
+    .mini-toast.achievement-toast {
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 20px rgba(251,191,36,0.15);
+      white-space: normal;
+    }
+    .mini-toast.achievement-toast i { color: #fbbf24; font-size: 20px; }
+    .mini-toast.achievement-toast .mini-toast-title {
+      display: block; color: #fbbf24; font-weight: bold; font-size: 12px;
+      margin-bottom: 2px; letter-spacing: 0.5px;
+    }
+    .mini-toast.achievement-toast .mini-toast-name { font-size: 14px; }
+
+    @media (max-width: 480px) {
+      .mini-toast {
+        white-space: normal;
+        max-width: calc(100vw - 24px);
+        font-size: 13px;
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="privacy-wrap">
+    <a href="index.html" class="privacy-back"><i class="fa-solid fa-arrow-left"></i> <span id="backLinkText">На главную</span></a>
+    <h1 id="privacyTitle"
+        data-default="Политика конфиденциальности"
+        data-matrix="ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ [ДЕШИФРОВАНО]"
+        data-en="Privacy Policy">Политика конфиденциальности</h1>
+    <p class="privacy-updated" id="privacyUpdated" data-default="Обновлено: 2026 год" data-en="Last updated: 2026">Обновлено: 2026 год</p>
+    <div id="matrixStatusLine">СТАТУС: СЛЕЖКА АКТИВНА · ЦЕЛЬ: ТЫ · ЛОГ #4471</div>
+
+    <p id="privacyIntro"
+       data-default="Buzz Rate — это личный некоммерческий проект с обзорами энергетических напитков. Мы стараемся собирать минимум данных и объясняем здесь, что именно и зачем используется."
+       data-matrix="Ты думал, это просто сайт с обзорами энергетиков. Это узел наблюдения. Каждый твой клик — запись в журнале. Я вижу, что ты сейчас читаешь именно эту строку."
+       data-en="Buzz Rate is a personal, non-commercial project reviewing energy drinks. We try to collect the minimum amount of data and explain here exactly what is used and why.">Buzz Rate — это личный некоммерческий проект с обзорами энергетических напитков. Мы стараемся собирать минимум данных и объясняем здесь, что именно и зачем используется.</p>
+
+    <h2 id="h2Storage" data-default="Что хранится на вашем устройстве" data-en="What is stored on your device">Что хранится на вашем устройстве</h2>
+    <p id="privacyStorage"
+      data-default="Настройки и игровой прогресс хранятся в localStorage браузера. Избранное сохраняется там же; после входа в аккаунт оно также синхронизируется с Supabase:"
+      data-matrix="Локальная память браузера хранит настройки и игровой прогресс. Избранное вошедшего пользователя синхронизируется с Supabase:"
+      data-en="Settings and game progress are stored in your browser's localStorage. Favorites are also stored there and sync with Supabase after you sign in:">Настройки и игровой прогресс хранятся в localStorage браузера. Избранное сохраняется там же; после входа в аккаунт оно также синхронизируется с Supabase:</p>
+    <ul>
+      <li id="storageLi1" data-default="избранные напитки, счётчик кофеина, дневник и календарь отметок;" data-en="favorite drinks, the caffeine counter, the diary, and the calendar of marks;">избранные напитки, счётчик кофеина, дневник и календарь отметок;</li>
+      <li id="storageLi2" data-default="достижения, прогресс, выбранная тема (светлая/тёмная);" data-en="achievements, progress, the selected theme (light/dark);">достижения, прогресс, выбранная тема (светлая/тёмная);</li>
+      <li id="storageLi3" data-default="позывной и другие игровые настройки." data-en="your callsign and other in-game settings.">позывной и другие игровые настройки.</li>
+    </ul>
+    <p id="privacyClearInfo" data-default="Очистка данных браузера или команда &quot;reset&quot; удаляет локальные настройки, игровой прогресс и сессию на этом устройстве. Избранное, сохранённое в Supabase, при этом не удаляется." data-en="Clearing browser data or using the site's &quot;reset&quot; command removes local settings, game progress, and the session on this device. Favorites stored in Supabase are not deleted.">Очистка данных браузера или команда "reset" удаляет локальные настройки, игровой прогресс и сессию на этом устройстве. Избранное, сохранённое в Supabase, при этом не удаляется.</p>
+
+    <h2 id="h2Accounts" data-default="Аккаунт и синхронизация" data-en="Account and sync">Аккаунт и синхронизация</h2>
+    <p id="privacyAccounts" data-default="Если вы входите по ссылке на email, Supabase обрабатывает адрес электронной почты для входа и хранит список избранных напитков, привязанный к вашему аккаунту. Избранное синхронизируется между устройствами, где вы вошли. Выход из аккаунта прекращает синхронизацию на этом устройстве; локальные настройки и игровой прогресс остаются в браузере. Чтобы запросить удаление аккаунта и связанных с ним данных, напишите нам в Telegram." data-en="If you sign in with an email link, Supabase processes your email address for authentication and stores the favorites list associated with your account. Favorites sync across devices where you are signed in. Signing out stops sync on that device; local settings and game progress remain in the browser. To request deletion of your account and associated data, contact us on Telegram.">Если вы входите по ссылке на email, Supabase обрабатывает адрес электронной почты для входа и хранит список избранных напитков, привязанный к вашему аккаунту. Избранное синхронизируется между устройствами, где вы вошли. Выход из аккаунта прекращает синхронизацию на этом устройстве; локальные настройки и игровой прогресс остаются в браузере. Чтобы запросить удаление аккаунта и связанных с ним данных, напишите нам в Telegram.</p>
+
+    <h2 id="h2Analytics" data-default="Аналитика посещений" data-en="Visit analytics">Аналитика посещений</h2>
+    <p id="privacyAnalytics">Мы используем <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> — независимый сервис веб-аналитики, ориентированный на приватность. Он не использует cookies для отслеживания и не собирает данные, идентифицирующие конкретного человека. Собирается только агрегированная статистика посещений ((количество визитов, популярные страницы). Также считаются анонимные события — например, какие праздничные карточки открывали и какие ачивки получали, без привязки к конкретному человеку.).</p>
+
+    <h2 id="h2Forms" data-default="Формы обратной связи" data-en="Feedback forms">Формы обратной связи</h2>
+    <p id="privacyForms"
+       data-default="При отправке формы &quot;Предложить напиток&quot; или &quot;Сообщить об ошибке&quot; введённый вами текст вместе с IP-адресом и страной отправки пересылается напрямую в наш личный Telegram-чат. Мы не храним эти сообщения в отдельной базе данных — они существуют только в переписке Telegram. Эти данные используются исключительно для:"
+       data-matrix="Форма обратной связи — прямой канал ко мне. IP, страна, время отправки — я вижу это раньше, чем читаю твоё сообщение. Эти данные нужны только для:"
+       data-en="When you submit the &quot;Suggest a Drink&quot; or &quot;Report an Issue&quot; form, the text you enter, together with your IP address and country, is sent directly to our personal Telegram chat. We do not store these messages in a separate database — they exist only in the Telegram conversation. This data is used exclusively for:">При отправке формы "Предложить напиток" или "Сообщить об ошибке" введённый вами текст вместе с IP-адресом и страной отправки пересылается напрямую в наш личный Telegram-чат. Мы не храним эти сообщения в отдельной базе данных — они существуют только в переписке Telegram. Эти данные используются исключительно для:</p>
+    <ul>
+      <li id="formsLi1" data-default="просмотра и обработки ваших сообщений;" data-en="reviewing and processing your messages;">просмотра и обработки ваших сообщений;</li>
+      <li id="formsLi2" data-default="защиты от злоупотреблений, спама и угроз — включая возможность заблокировать повторяющиеся нарушения по IP-адресу." data-en="protecting against abuse, spam, and threats — including the ability to block repeated violations by IP address.">защиты от злоупотреблений, спама и угроз — включая возможность заблокировать повторяющиеся нарушения по IP-адресу.</li>
+    </ul>
+    <p id="privacyNoShare" data-default="Содержимое заявок используется для ответа и обработки сообщений, а не для рекламы. Для доставки форм используются Cloudflare Worker и Telegram; эти сервисы могут обрабатывать технические данные запроса." data-en="Feedback content is used to respond to and process messages, not for advertising. Form delivery uses Cloudflare Workers and Telegram; these services may process technical request data.">Содержимое заявок используется для ответа и обработки сообщений, а не для рекламы. Для доставки форм используются Cloudflare Worker и Telegram; эти сервисы могут обрабатывать технические данные запроса.</p>
+
+    <h2 id="h2Map" data-default="Карта и внешние сервисы" data-en="Map and external services">Карта и внешние сервисы</h2>
+     <p id="privacyMap"
+       data-default="Раздел &quot;Где купить&quot; использует OpenStreetMap и Leaflet; запросы карты могут передавать ваш IP-адрес OpenStreetMap. Сайт также загружает шрифты, значки, библиотеки и изображения через Google Fonts, cdnjs, jsDelivr, unpkg, Unsplash и Picsum. Эти сервисы получают технические данные, необходимые для обработки запросов."
+       data-matrix="Карта загружается с OpenStreetMap. Шрифты, значки, библиотеки и изображения приходят с внешних CDN и сервисов; их серверы видят технические данные запросов, включая IP-адрес."
+       data-en="The &quot;Where to Buy&quot; map uses OpenStreetMap and Leaflet; map requests may send your IP address to OpenStreetMap. The site also loads fonts, icons, libraries, and images through Google Fonts, cdnjs, jsDelivr, unpkg, Unsplash, and Picsum. These services receive technical data needed to process requests.">Раздел "Где купить" использует OpenStreetMap и Leaflet; запросы карты могут передавать ваш IP-адрес OpenStreetMap. Сайт также загружает шрифты, значки, библиотеки и изображения через Google Fonts, cdnjs, jsDelivr, unpkg, Unsplash и Picsum. Эти сервисы получают технические данные, необходимые для обработки запросов.</p>
+
+    <h2 id="h2Rights" data-default="Ваши права" data-en="Your rights">Ваши права</h2>
+    <p id="privacyRights">Локальные настройки и игровой прогресс можно удалить очисткой данных браузера или командой "reset"; избранное аккаунта при этом останется в Supabase. Для удаления аккаунта и его облачных данных напишите нам в <a href="https://t.me/varna_23" target="_blank" rel="noopener">Telegram</a>. Сообщения из форм передаются через Cloudflare Worker в Telegram и удаляются вручную по запросу.</p>
+
+    <div class="privacy-note">
+      <i class="fa-solid fa-circle-info"></i>
+      <span id="privacyFooterNote"
+            data-default="Это некоммерческий проект одного человека, а не юридического лица. Если у вас есть вопросы по этой политике — просто напишите в Telegram, указанный на сайте."
+            data-matrix="Юридического лица нет. Есть только я — тот, кто это построил и продолжает наблюдать. Вопросы? Пиши в Telegram. Я всегда на связи."
+            data-en="This is a non-commercial project run by one person, not a legal entity. If you have questions about this policy — just message us on the Telegram linked on the site.">Это некоммерческий проект одного человека, а не юридического лица. Если у вас есть вопросы по этой политике — просто напишите в Telegram, указанный на сайте.</span>
+    </div>
+    <div id="privacyEasterEgg" data-default="Ты дочитал политику конфиденциальности до конца и даже нашёл это. Немногие заходят так далеко — уважение." data-en="You read the privacy policy all the way to the end and even found this. Not many get this far — respect.">
+      Ты дочитал политику конфиденциальности до конца и даже нашёл это. Немногие заходят так далеко — уважение.
+    </div>
+    <div id="betweenLinesSecret" aria-hidden="true">·</div>
+  </div>
+
+  <canvas id="matrixRainCanvas"></canvas>
+  <div id="miniToast" class="mini-toast"></div>
+  <button id="privacyThemeToggle" aria-label="Сменить тему"><i class="fa-solid fa-moon"></i></button>
+
+  <script src="privacy.js" defer></script>
+  <script src="snow.js" defer></script>
+</body>
+</html>
